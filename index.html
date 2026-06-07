@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>午饭搭子 Lunch Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">饭</div>
+      <div>
+        <h1>午饭搭子</h1>
+        <p>公司附近 · 美食匹配 · 轻松约饭</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">首页</a>
+      <a href="#search">搜寻</a>
+      <a href="#invite">邀约</a>
+      <a href="#profile">午餐人设</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section-card">
+      <div class="hero-copy">
+        <span class="pill">今日午餐匹配已开启</span>
+        <h2>想吃什么？<br />让系统帮你找到同频饭搭子。</h2>
+        <p>先选择今日状态、口味、预算与社交倾向，系统会结合公司附近餐厅距离、评分、人均和搭子偏好，推荐最适合的一起吃饭方案。</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-scroll="#prefs">开始匹配</button>
+          <button class="ghost-btn" data-scroll="#search">先看附近餐厅</button>
+        </div>
+      </div>
+      <div class="phone-preview">
+        <div class="phone-head">
+          <span>12:10</span><span>午餐雷达</span>
+        </div>
+        <img src="assets/avatar-girl.png" alt="女生头像" class="hero-avatar" />
+        <div class="match-card floating">
+          <b>匹配成功率 92%</b>
+          <span>火锅 / 10分钟 / 轻松聊天</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="prefs" class="prefs-grid">
+      <article class="section-card pref-panel">
+        <div class="section-title">
+          <span>01</span>
+          <h3>选择今日状态</h3>
+        </div>
+        <div class="choice-row state-choice">
+          <button class="choice active">想找搭子吃饭</button>
+          <button class="choice">自己吃 / 暂不匹配</button>
+        </div>
+        <div class="field-group">
+          <label>食物类型</label>
+          <div class="tag-cloud" data-group="food">
+            <button class="tag active">火锅</button><button class="tag">中餐</button><button class="tag">日料</button><button class="tag">韩餐</button><button class="tag">轻食</button><button class="tag">咖啡简餐</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>用餐距离</label>
+          <div class="tag-cloud" data-group="distance">
+            <button class="tag">5分钟</button><button class="tag active">10分钟</button><button class="tag">15分钟</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>预算与社交倾向</label>
+          <div class="slider-card">
+            <div><b>￥80-100</b><span>中高预算</span></div>
+            <input type="range" min="1" max="3" value="2" aria-label="预算" />
+          </div>
+          <div class="tag-cloud" data-group="social">
+            <button class="tag">安静吃饭</button><button class="tag active">轻松聊天</button><button class="tag">认识新朋友</button>
+          </div>
+        </div>
+        <button class="primary-btn wide" id="matchBtn">生成推荐方案</button>
+      </article>
+
+      <article class="section-card result-panel">
+        <div class="section-title">
+          <span>02</span>
+          <h3>系统推荐结果</h3>
+        </div>
+        <div class="result-top">
+          <div class="score-ring">92%</div>
+          <div>
+            <h4>潮发牛肉火锅 + 轻松聊天搭子</h4>
+            <p>口味相近 · 距离 191 米 · 午餐时间一致</p>
+          </div>
+        </div>
+        <div class="buddy-list">
+          <div class="buddy active">
+            <img src="assets/avatar-girl.png" alt="女生搭子头像" />
+            <div><b>橙子</b><span>设计部 · 喜欢火锅 · 12:20</span></div>
+            <em>96%</em>
+          </div>
+          <div class="buddy">
+            <img src="assets/avatar-boy.png" alt="男生搭子头像" />
+            <div><b>小林</b><span>产品部 · 不吃香菜 · 12:30</span></div>
+            <em>88%</em>
+          </div>
+        </div>
+        <div class="reason-box">
+          <b>推荐理由</b>
+          <p>你们都选择了“火锅 + 轻松聊天”，预算接近，并且都接受步行 10 分钟以内的餐厅。</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="search" class="section-card search-section">
+      <div class="section-title">
+        <span>03</span>
+        <h3>搜寻页：地图餐厅与搭子匹配</h3>
+      </div>
+      <div class="search-layout">
+        <div class="map-wrap">
+          <img src="assets/map.png" alt="附近餐厅地图" />
+          <button class="pin pin-main">潮发</button>
+          <button class="pin pin-two">酸汤</button>
+          <button class="pin pin-three">烤肉</button>
+        </div>
+        <div class="store-stack">
+          <div class="store-card selected">
+            <img src="assets/store-chaofa.png" alt="潮发潮汕牛肉店门店卡片" />
+            <div class="store-actions">
+              <button class="mini-btn">收藏餐厅</button>
+              <button class="primary-btn small" data-scroll="#invite">发起邀约</button>
+            </div>
+          </div>
+          <div class="store-card compact">
+            <img src="assets/store-wagas.png" alt="Wagas 门店卡片" />
+            <div class="store-actions">
+              <button class="mini-btn">换一家</button>
+              <button class="ghost-btn small">看看搭子</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="invite" class="invite-grid">
+      <article class="section-card invite-card">
+        <div class="section-title"><span>04</span><h3>邀约确认</h3></div>
+        <div class="confirm-box">
+          <div class="confirm-row"><span>餐厅</span><b>潮发潮汕牛肉店</b></div>
+          <div class="confirm-row"><span>时间</span><b>今天 12:20</b></div>
+          <div class="confirm-row"><span>见面地点</span><b>公司大堂</b></div>
+          <textarea>要一起去吃潮发吗？我看步行只要几分钟～</textarea>
+          <button class="primary-btn wide">发送邀约</button>
+        </div>
+      </article>
+      <article class="section-card chat-card">
+        <div class="section-title"><span>05</span><h3>邀约成功后的聊天</h3></div>
+        <div class="chat-window">
+          <div class="msg other">可以呀，我 12:20 在大堂等你～</div>
+          <div class="msg me">好！我把餐厅卡片发你。</div>
+          <div class="shared-card">
+            <img src="assets/store-chaofa.png" alt="分享的餐厅卡片" />
+            <button class="mini-btn">查看导航</button>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button>发收藏餐厅</button><button>修改时间</button><button>确认已碰头</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="profile" class="profile-section section-card">
+      <div class="section-title"><span>06</span><h3>午餐人设 / 收藏 / 评价沉淀</h3></div>
+      <div class="profile-layout">
+        <div class="profile-card">
+          <img src="assets/avatar-boy.png" alt="个人午餐头像" />
+          <h4>我的午餐画像</h4>
+          <p>常吃：火锅 / 中餐 / 咖啡简餐</p>
+          <p>偏好：轻松聊天，不强社交</p>
+          <p>预算：￥60-100</p>
+        </div>
+        <div class="timeline">
+          <div><b>待出发</b><span>约定时间和地点已确认</span></div>
+          <div><b>已见面</b><span>可一键确认碰头</span></div>
+          <div><b>待评价</b><span>准时、好沟通、口味合拍</span></div>
+          <div><b>已完成</b><span>沉淀收藏与再次匹配意愿</span></div>
+        </div>
+        <div class="review-card">
+          <h4>午餐后评价</h4>
+          <div class="rate-tags"><span>准时</span><span>聊天舒服</span><span>口味合拍</span><span>愿意再约</span></div>
+          <button class="ghost-btn small">交换飞书联系方式</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lunch Buddy Prototype · 可直接部署到 GitHub Pages / Vercel</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
